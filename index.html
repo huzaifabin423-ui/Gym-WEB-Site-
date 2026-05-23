@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ABC Gym — LA's premier fitness community. 2,400+ members, 30+ weekly classes, 12 certified trainers. Located at 6214 Hollywood Blvd, Los Angeles." />
+  <title>ABC Gym | Train Harder. Live Better. — Hollywood, LA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================================================
+       DESIGN SYSTEM — ABC GYM
+       =========================================================== */
+    :root {
+      --color-primary:    #1A3C6B;   /* Deep Navy Blue */
+      --color-primary-dk: #122a4d;
+      --color-primary-lt: #25548f;
+      --color-accent:     #C0392B;   /* Bold Red */
+      --color-accent-dk:  #9c2e22;
+      --color-accent-lt:  #e0463a;
+      --color-bg-light:   #F2F4F7;
+      --color-text-dark:  #344054;
+      --color-text-mute:  #6b7280;
+      --color-white:      #ffffff;
+      --color-charcoal:   #1C1C1C;
+      --color-charcoal-2: #2a2a2a;
+      --color-border:     #e5e7eb;
+
+      --color-success:    #16a34a;
+      --color-warning:    #f59e0b;
+      --color-info:       #f97316;
+      --color-gold:       #fbbf24;
+
+      --font-heading: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body:    'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 4px;
+      --radius:    8px;
+      --radius-lg: 16px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow:    0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
+
+      --header-h: 72px;
+
+      --transition: 0.25s ease;
+    }
+
+    /* ===========================================================
+       RESET & BASE
+       =========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text-dark);
+      background-color: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img { max-width: 100%; display: block; height: auto; }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      margin: 0 0 0.6em;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    p { margin: 0 0 1em; }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    a:hover { color: var(--color-accent); }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent-lt);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ===========================================================
+       LAYOUT
+       =========================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--color-text-mute);
+      font-size: 1.05rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* ===========================================================
+       BUTTONS
+       =========================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: transform var(--transition),
+                  background-color var(--transition),
+                  color var(--transition),
+                  box-shadow var(--transition),
+                  border-color var(--transition);
+      text-decoration: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-white);
+      border-color: var(--color-accent);
+      box-shadow: 0 6px 16px rgba(192, 57, 43, 0.30);
+    }
+    .btn-primary:hover {
+      background-color: var(--color-accent-dk);
+      border-color: var(--color-accent-dk);
+      color: var(--color-white);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(192, 57, 43, 0.38);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-white);
+      border-color: var(--color-white);
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-white);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      border-color: var(--color-primary);
+    }
+    .btn-navy:hover {
+      background-color: var(--color-primary-dk);
+      border-color: var(--color-primary-dk);
+      transform: translateY(-2px);
+      color: var(--color-white);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .btn-outline:hover {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    .btn-block { width: 100%; }
+    .btn-sm    { padding: 10px 18px; font-size: 0.8rem; }
+
+    /* ===========================================================
+       HEADER & NAV
+       =========================================================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background-color: rgba(26, 60, 107, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color var(--transition), box-shadow var(--transition);
+    }
+    .site-header.scrolled {
+      background-color: var(--color-primary-dk);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-h);
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--color-white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo:hover { color: var(--color-white); opacity: 0.9; }
+    .logo-accent {
+      display: inline-block;
+      width: 8px;
+      height: 24px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 2px;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--color-white);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: 0;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 26px;
+      height: 3px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .menu-toggle.open span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* ===========================================================
+       HERO
+       =========================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      color: var(--color-white);
+      overflow: hidden;
+      padding: calc(var(--header-h) + 60px) 0 80px;
+      background:
+        linear-gradient(135deg, rgba(18, 42, 77, 0.78) 0%, rgba(0, 0, 0, 0.82) 100%),
+        linear-gradient(135deg, #1A3C6B 0%, #0d1f3a 50%, #1C1C1C 100%);
+    }
+
+    /* Animated diagonal accent stripe */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -10%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(192, 57, 43, 0.10), transparent);
+      transform: rotate(20deg);
+      animation: stripeShift 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -25%; right: -10%;
+      width: 50%;
+      height: 150%;
+      background: radial-gradient(ellipse at center, rgba(37, 84, 143, 0.45), transparent 60%);
+      filter: blur(20px);
+      animation: hueDrift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes stripeShift {
+      0%, 100% { transform: rotate(20deg) translateX(-10%); opacity: 0.6; }
+      50%      { transform: rotate(20deg) translateX(60%);  opacity: 1; }
+    }
+    @keyframes hueDrift {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      100% { transform: translate(-6%, 4%) scale(1.1); opacity: 1; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: var(--color-white);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent-lt);
+    }
+
+    .hero .lead {
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 36px;
+      max-width: 620px;
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ===========================================================
+       STATS BAR
+       =========================================================== */
+    .stats {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      padding: 56px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      color: var(--color-accent-lt);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    /* ===========================================================
+       SERVICES
+       =========================================================== */
+    #services { background-color: var(--color-bg-light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background-color: var(--color-white);
+      padding: 32px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      text-align: left;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-top-color: var(--color-accent);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius);
+      background-color: rgba(26, 60, 107, 0.08);
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+    }
+    .service-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      color: var(--color-text-mute);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    /* ===========================================================
+       CLASSES
+       =========================================================== */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .class-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .class-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .class-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--color-primary);
+    }
+    .class-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--color-white);
+      box-shadow: var(--shadow-sm);
+    }
+    .badge.b-beginner    { background-color: var(--color-success); }
+    .badge.b-all         { background-color: var(--color-info); }
+    .badge.b-high        { background-color: var(--color-accent); }
+    .badge.b-intermediate{ background-color: var(--color-warning); color: #3b2607; }
+
+    .class-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .class-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    .class-trainer {
+      font-size: 0.9rem;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .class-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .class-meta li {
+      font-size: 0.9rem;
+      color: var(--color-text-mute);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .class-meta strong { color: var(--color-text-dark); font-weight: 600; }
+    .class-card .btn { margin-top: auto; align-self: flex-start; }
+
+    /* ===========================================================
+       MEMBERSHIP
+       =========================================================== */
+    #membership { background-color: var(--color-bg-light); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .price-card.popular {
+      border-color: var(--color-accent);
+      box-shadow: 0 14px 30px rgba(192, 57, 43, 0.12);
+    }
+    .price-card.dark {
+      background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dk) 100%);
+      color: var(--color-white);
+      border-color: transparent;
+    }
+    .price-card.dark h3,
+    .price-card.dark .price,
+    .price-card.dark .price-feat li { color: var(--color-white); }
+    .price-card.dark .price small { color: rgba(255,255,255,0.7); }
+    .price-card.dark .price-feat li::before {
+      color: var(--color-accent-lt);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--color-accent);
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price-tier {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .price-card.dark .price-tier { color: var(--color-accent-lt); }
+
+    .price {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .price small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-mute);
+    }
+
+    .price-sub {
+      color: var(--color-text-mute);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+    .price-card.dark .price-sub { color: rgba(255,255,255,0.7); }
+
+    .price-feat {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      flex-grow: 1;
+    }
+    .price-feat li {
+      padding: 8px 0 8px 26px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--color-text-dark);
+      border-bottom: 1px dashed rgba(0,0,0,0.06);
+    }
+    .price-card.dark .price-feat li {
+      border-color: rgba(255,255,255,0.12);
+    }
+    .price-feat li:last-child { border-bottom: 0; }
+    .price-feat li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      color: var(--color-accent);
+      font-weight: 800;
+    }
+
+    .trial-callout {
+      margin-top: 36px;
+      background-color: var(--color-white);
+      border: 2px dashed var(--color-accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--color-text-dark);
+    }
+    .trial-callout strong { color: var(--color-accent); }
+
+    /* ===========================================================
+       TRAINERS
+       =========================================================== */
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .trainer-card {
+      background-color: var(--color-white);
+      border-left: 4px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 30px 26px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .trainer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--color-accent);
+    }
+    .trainer-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--color-white);
+      margin-bottom: 18px;
+    }
+    .av-1 { background: linear-gradient(135deg, #1A3C6B, #25548f); }
+    .av-2 { background: linear-gradient(135deg, #C0392B, #e0463a); }
+    .av-3 { background: linear-gradient(135deg, #344054, #1C1C1C); }
+
+    .trainer-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+    .trainer-title {
+      font-size: 0.9rem;
+      color: var(--color-text-mute);
+      margin-bottom: 14px;
+    }
+    .specialty-tag {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      background-color: rgba(26, 60, 107, 0.08);
+      color: var(--color-primary);
+      border-radius: 999px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+      font-weight: 700;
+    }
+    .trainer-cert {
+      font-size: 0.85rem;
+      color: var(--color-text-mute);
+      margin-bottom: 14px;
+    }
+    .trainer-quote {
+      font-style: italic;
+      color: var(--color-text-dark);
+      border-left: 3px solid var(--color-accent);
+      padding-left: 14px;
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+    }
+    .trainer-card .btn { margin-top: auto; align-self: flex-start; }
+
+    /* ===========================================================
+       TESTIMONIALS
+       =========================================================== */
+    #testimonials {
+      background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-dk) 100%);
+      color: var(--color-white);
+    }
+    #testimonials h2, #testimonials .section-head p {
+      color: var(--color-white);
+    }
+    #testimonials .section-head p { color: rgba(255,255,255,0.78); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial {
+      background-color: var(--color-white);
+      color: var(--color-text-dark);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .testimonial:hover { transform: translateY(-4px); }
+    .stars {
+      color: var(--color-gold);
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .testimonial blockquote {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-text-dark);
+      font-style: italic;
+    }
+    .testimonial cite {
+      font-style: normal;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 0.95rem;
+      margin-top: auto;
+    }
+    .testimonial cite span {
+      display: block;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: var(--color-text-mute);
+      font-family: var(--font-body);
+      margin-top: 4px;
+    }
+
+    /* ===========================================================
+       CONTACT
+       =========================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-form {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+    .form-field label {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-dark);
+      margin-bottom: 6px;
+    }
+    .form-field label .req { color: var(--color-accent); }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text-dark);
+      padding: 12px 14px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-white);
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-field textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(26, 60, 107, 0.15);
+    }
+    .form-field.error input,
+    .form-field.error select,
+    .form-field.error textarea {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+    }
+    .form-field .field-error {
+      font-size: 0.8rem;
+      color: var(--color-accent);
+      margin-top: 6px;
+      display: none;
+      font-weight: 600;
+    }
+    .form-field.error .field-error { display: block; }
+
+    .form-success {
+      display: none;
+      background-color: #e6f7ed;
+      border: 1px solid #b5e0c2;
+      color: #166534;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .form-success.show { display: block; }
+
+    .location-info {
+      background-color: var(--color-bg-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--color-border);
+    }
+    .location-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+    .info-block {
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .info-block:last-of-type { border-bottom: 0; padding-bottom: 0; margin-bottom: 28px; }
+
+    .info-block p { margin: 0 0 4px; color: var(--color-text-dark); }
+    .info-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 6px !important;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .hours-table td {
+      padding: 6px 0;
+      color: var(--color-text-dark);
+    }
+    .hours-table td:first-child {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--color-text-mute);
+    }
+
+    .map-wrap {
+      margin-top: 8px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 240px;
+      border: 0;
+      display: block;
+    }
+
+    /* ===========================================================
+       FOOTER
+       =========================================================== */
+    .site-footer {
+      background-color: var(--color-charcoal);
+      color: rgba(255,255,255,0.7);
+      border-top: 3px solid var(--color-accent);
+      padding: 70px 0 0;
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 50px;
+    }
+    .footer-col h4 {
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .footer-col p, .footer-col li, .footer-col a {
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a:hover { color: var(--color-white); }
+
+    .footer-brand .logo { margin-bottom: 14px; }
+    .footer-tag {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .social-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; gap: 10px;
+    }
+    .social-list a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.08);
+      color: var(--color-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+    .social-list a:hover {
+      background-color: var(--color-accent);
+      transform: translateY(-2px);
+      color: var(--color-white);
+    }
+    .social-list svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 22px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* ===========================================================
+       RESPONSIVE — 1024 / 768 / 375
+       =========================================================== */
+    @media (max-width: 1024px) {
+      .services-grid,
+      .classes-grid,
+      .pricing-grid,
+      .trainers-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+
+      .menu-toggle { display: flex; }
+
+      .nav-links {
+        position: absolute;
+        top: var(--header-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background-color: var(--color-primary-dk);
+        padding: 12px 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+      }
+      .nav-links.open {
+        max-height: 600px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+      .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav-links li:last-child { border-bottom: 0; }
+      .nav-links a {
+        display: block;
+        padding: 14px 4px;
+        width: 100%;
+      }
+      .nav-links a::after { display: none; }
+      .nav-links a.active { color: var(--color-accent-lt); }
+
+      .nav-cta .btn { display: none; }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      /* Horizontal-scroll classes on mobile */
+      .classes-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 16px;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .class-card {
+        flex: 0 0 86%;
+        scroll-snap-align: start;
+      }
+
+      .pricing-grid,
+      .trainers-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        text-align: left;
+      }
+      .footer-bottom { justify-content: center; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: calc(var(--header-h) + 40px); }
+      .hero-ctas .btn { flex: 1 1 100%; }
+      .container { padding: 0 16px; }
+      .price-card { padding: 28px 22px; }
+      .contact-form, .location-info { padding: 24px; }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       HEADER / NAV
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a href="#home" class="logo" aria-label="ABC Gym — home">
+          <span class="logo-accent" aria-hidden="true"></span>
+          ABC GYM
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="#membership" class="btn btn-primary btn-sm">Join Now</a>
+          <button class="menu-toggle" id="menuToggle"
+                  aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         HERO
+         ========================================================== -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow" style="color: var(--color-accent-lt);">Hollywood Blvd · Los Angeles</span>
+          <h1>Train Harder. <span>Live Better.</span></h1>
+          <p class="lead">
+            LA's premier fitness community — 2,400+ members, 30+ weekly classes,
+            12 certified trainers. Your strongest self starts at ABC Gym.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Start Free Trial</a>
+            <a href="#classes" class="btn btn-secondary">Explore Classes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         STATS
+         ========================================================== -->
+    <section class="stats" aria-label="Gym statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-num">2,400+</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div>
+            <div class="stat-num">30+</div>
+            <div class="stat-label">Weekly Classes</div>
+          </div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">Certified Trainers</div>
+          </div>
+          <div>
+            <div class="stat-num">★ 4.9</div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SERVICES
+         ========================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What We Offer</span>
+          <h2>Everything You Need Under One Roof</h2>
+          <p>From open-gym freedom to elite coaching, every workout style lives here — under one Hollywood roof.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🏋️</div>
+            <h3>Open Gym</h3>
+            <p>24/7 access for premium members. Modern equipment, plenty of space, zero waiting.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🧘</div>
+            <h3>Group Classes</h3>
+            <p>30+ weekly sessions for every level. HIIT, yoga, spin, boxing, dance and more.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">👤</div>
+            <h3>Personal Training</h3>
+            <p>1-on-1 with certified coaches. Custom programming built around your goals.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">🥗</div>
+            <h3>Nutrition Coaching</h3>
+            <p>Custom meal plans, InBody analysis, and ongoing accountability from a registered pro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CLASSES
+         ========================================================== -->
+    <section id="classes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Weekly Schedule</span>
+          <h2>This Week's Top Classes</h2>
+          <p>Reserve your spot. Spaces fill fast — especially mornings.</p>
+        </div>
+
+        <div class="classes-grid">
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/1A3C6B/ffffff?text=HIIT+Blast" alt="HIIT Blast class with athletes in motion" />
+              <span class="badge b-high">High Intensity</span>
+            </div>
+            <div class="class-body">
+              <h3>HIIT Blast</h3>
+              <p class="class-trainer">Coach Daniela R.</p>
+              <ul class="class-meta">
+                <li><strong>Mon · Wed · Fri</strong></li>
+                <li>6:00 AM · 45 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/25548f/ffffff?text=Power+Yoga" alt="Power Yoga class with mats laid out in studio" />
+              <span class="badge b-all">All Levels</span>
+            </div>
+            <div class="class-body">
+              <h3>Power Yoga</h3>
+              <p class="class-trainer">Coach Priya S.</p>
+              <ul class="class-meta">
+                <li><strong>Tue · Thu</strong></li>
+                <li>7:30 AM · 60 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/C0392B/ffffff?text=Spin+Cycle" alt="Spin Cycle indoor cycling class" />
+              <span class="badge b-intermediate">Intermediate</span>
+            </div>
+            <div class="class-body">
+              <h3>Spin Cycle</h3>
+              <p class="class-trainer">Coach Marcus T.</p>
+              <ul class="class-meta">
+                <li><strong>Mon · Wed</strong></li>
+                <li>12:00 PM · 45 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/1C1C1C/ffffff?text=Boxing+Fundamentals" alt="Boxing Fundamentals class with bag work" />
+              <span class="badge b-beginner">Beginner</span>
+            </div>
+            <div class="class-body">
+              <h3>Boxing Fundamentals</h3>
+              <p class="class-trainer">Coach J. Alvarez</p>
+              <ul class="class-meta">
+                <li><strong>Tue · Thu</strong></li>
+                <li>6:30 PM · 60 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/344054/ffffff?text=Pilates+Core" alt="Pilates Core class on reformers" />
+              <span class="badge b-all">All Levels</span>
+            </div>
+            <div class="class-body">
+              <h3>Pilates Core</h3>
+              <p class="class-trainer">Coach Elena M.</p>
+              <ul class="class-meta">
+                <li><strong>Saturday</strong></li>
+                <li>9:00 AM · 50 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+
+          <article class="class-card">
+            <div class="class-thumb">
+              <img src="https://placehold.co/640x360/e0463a/ffffff?text=Zumba+LA" alt="Zumba LA dance fitness class" />
+              <span class="badge b-all">All Levels</span>
+            </div>
+            <div class="class-body">
+              <h3>Zumba LA</h3>
+              <p class="class-trainer">Coach Sofia C.</p>
+              <ul class="class-meta">
+                <li><strong>Friday</strong></li>
+                <li>5:30 PM · 55 min</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         MEMBERSHIP
+         ========================================================== -->
+    <section id="membership">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Membership</span>
+          <h2>Simple Pricing. No Hidden Fees.</h2>
+          <p>Cancel anytime. Upgrade anytime. Every plan includes free parking and locker access.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-tier">Basic</span>
+            <div class="price">$39<small>/mo</small></div>
+            <p class="price-sub">Perfect for the focused self-starter.</p>
+            <ul class="price-feat">
+              <li>Open Gym Access (6 AM – 10 PM)</li>
+              <li>Locker Room &amp; Showers</li>
+              <li>Free Parking</li>
+              <li>Member App Access</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">Get Started</a>
+          </article>
+
+          <article class="price-card popular">
+            <span class="price-badge">Most Popular</span>
+            <span class="price-tier">Standard</span>
+            <div class="price">$69<small>/mo</small></div>
+            <p class="price-sub">Our most balanced plan — train and recover.</p>
+            <ul class="price-feat">
+              <li>Everything in Basic</li>
+              <li>8 Group Classes / month</li>
+              <li>Guest Pass (1 / month)</li>
+              <li>InBody Composition Scan</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+          </article>
+
+          <article class="price-card dark">
+            <span class="price-tier">Premium</span>
+            <div class="price">$99<small>/mo</small></div>
+            <p class="price-sub">For members who want it all.</p>
+            <ul class="price-feat">
+              <li>Unlimited Group Classes</li>
+              <li>24/7 Gym Access</li>
+              <li>1 Personal Training Session / mo</li>
+              <li>Nutrition Consultation</li>
+              <li>Priority Class Booking</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+          </article>
+        </div>
+
+        <div class="trial-callout">
+          Not sure yet? <strong>Try us FREE for 7 days</strong> — no credit card required.
+          <a href="#contact" style="margin-left: 8px; color: var(--color-accent); font-weight: 700;">Claim your trial →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         TRAINERS
+         ========================================================== -->
+    <section id="trainers">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The Team</span>
+          <h2>Meet Your Coaches</h2>
+          <p>Certified, motivating, and obsessed with your results. Book a 1-on-1 anytime.</p>
+        </div>
+
+        <div class="trainers-grid">
+          <article class="trainer-card">
+            <div class="trainer-avatar av-1" aria-hidden="true">MR</div>
+            <h3>Marcus T. Reed</h3>
+            <p class="trainer-title">Head Trainer</p>
+            <span class="specialty-tag">Strength &amp; Conditioning</span>
+            <p class="trainer-cert">NSCA-CSCS Certified</p>
+            <blockquote class="trainer-quote">"I build champions, not just athletes."</blockquote>
+            <a href="#contact" class="btn btn-outline btn-sm">Book a Session</a>
+          </article>
+
+          <article class="trainer-card">
+            <div class="trainer-avatar av-2" aria-hidden="true">PS</div>
+            <h3>Priya Sharma</h3>
+            <p class="trainer-title">Yoga &amp; Mobility Coach</p>
+            <span class="specialty-tag">Flexibility &amp; Mindfulness</span>
+            <p class="trainer-cert">RYT-500 Certified</p>
+            <blockquote class="trainer-quote">"Every body has the potential to surprise you."</blockquote>
+            <a href="#contact" class="btn btn-outline btn-sm">Book a Session</a>
+          </article>
+
+          <article class="trainer-card">
+            <div class="trainer-avatar av-3" aria-hidden="true">JA</div>
+            <h3>J. Alvarez</h3>
+            <p class="trainer-title">Boxing Coach</p>
+            <span class="specialty-tag">Combat Fitness &amp; Cardio</span>
+            <p class="trainer-cert">USA Boxing Certified</p>
+            <blockquote class="trainer-quote">"The discipline you build here follows you everywhere."</blockquote>
+            <a href="#contact" class="btn btn-outline btn-sm">Book a Session</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         TESTIMONIALS
+         ========================================================== -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" style="color: var(--color-accent-lt);">Member Stories</span>
+          <h2>What Our Members Say</h2>
+          <p>Real people, real transformations. Three of two thousand.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <blockquote>
+              "ABC Gym changed my life. Lost 40 lbs in 6 months with Coach Marcus.
+              Best investment I've ever made."
+            </blockquote>
+            <cite>Jason B.<span>Member since 2022</span></cite>
+          </article>
+
+          <article class="testimonial">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <blockquote>
+              "The yoga and pilates classes here are world-class. Priya is an incredible
+              teacher. I drive 45 minutes just for this gym."
+            </blockquote>
+            <cite>Alicia M.<span>Member since 2023</span></cite>
+          </article>
+
+          <article class="testimonial">
+            <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+            <blockquote>
+              "Great equipment, amazing energy, and the staff actually know your name.
+              Worth every penny of the Premium plan."
+            </blockquote>
+            <cite>Derek W.<span>Member since 2021</span></cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CONTACT
+         ========================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>Visit Us. Tour the Gym. Start Training.</h2>
+          <p>Drop in any day of the week — coffee's on us.</p>
+        </div>
+
+        <div class="contact-grid">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-success" id="formSuccess">
+              Thanks! We'll be in touch within 24 hours.
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Alex Morgan" required />
+                <div class="field-error">Please enter your name.</div>
+              </div>
+              <div class="form-field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <div class="field-error">Please enter a valid email.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="phone">Phone <span style="color: var(--color-text-mute); font-weight: 500;">(optional)</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="(323) 555-0100" />
+                <div class="field-error">Please enter a valid phone.</div>
+              </div>
+              <div class="form-field">
+                <label for="subject">Subject <span class="req">*</span></label>
+                <select id="subject" name="subject" required>
+                  <option value="">Choose one…</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="tour">Book a Tour</option>
+                  <option value="pt">Personal Training</option>
+                  <option value="corp">Corporate Membership</option>
+                </select>
+                <div class="field-error">Please choose a subject.</div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message <span class="req">*</span></label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about your goals…" required></textarea>
+              <div class="field-error">Please write a short message.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+
+          <aside class="location-info">
+            <h3>Visit ABC Gym</h3>
+
+            <div class="info-block">
+              <p class="info-label">Address</p>
+              <p>6214 Hollywood Blvd<br />Los Angeles, CA 90028</p>
+            </div>
+
+            <div class="info-block">
+              <p class="info-label">Phone</p>
+              <p><a href="tel:+13235550192">+1 (323) 555-0192</a></p>
+              <p class="info-label" style="margin-top:14px !important;">Email</p>
+              <p><a href="mailto:info@abcgym.com">info@abcgym.com</a></p>
+            </div>
+
+            <div class="info-block">
+              <p class="info-label">Hours</p>
+              <table class="hours-table">
+                <tbody>
+                  <tr><td>Mon – Fri</td><td>5:00 AM – 11:00 PM</td></tr>
+                  <tr><td>Saturday</td><td>6:00 AM – 10:00 PM</td></tr>
+                  <tr><td>Sunday</td><td>6:00 AM – 10:00 PM</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <a href="#contact" class="btn btn-navy btn-block">Book a Free Tour</a>
+
+            <div class="map-wrap" style="margin-top:18px;">
+              <iframe
+                title="ABC Gym location map — 6214 Hollywood Blvd, Los Angeles, CA 90028"
+                src="https://www.google.com/maps?q=6214+Hollywood+Blvd,+Los+Angeles,+CA+90028&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer" id="blog">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="#home" class="logo" aria-label="ABC Gym — home">
+            <span class="logo-accent" aria-hidden="true"></span>
+            ABC GYM
+          </a>
+          <p class="footer-tag">Stronger Every Day.</p>
+          <p>Hollywood's premier training community since 2018. Where everyday people become uncommon athletes.</p>
+          <ul class="social-list" aria-label="Social media">
+            <li>
+              <a href="#" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.06 1.8.25 2.23.42.56.21.96.47 1.38.89.42.42.68.82.89 1.38.17.43.36 1.07.42 2.24.06 1.25.07 1.63.07 4.8s0 3.6-.07 4.85c-.06 1.17-.25 1.8-.42 2.23-.21.56-.47.96-.89 1.38-.42.42-.82.68-1.38.89-.43.17-1.07.36-2.23.42-1.25.06-1.63.07-4.85.07s-3.6 0-4.85-.07c-1.17-.06-1.8-.25-2.23-.42-.56-.21-.96-.47-1.38-.89-.42-.42-.68-.82-.89-1.38-.17-.43-.36-1.07-.42-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.06-1.17.25-1.8.42-2.24.21-.56.47-.96.89-1.38.42-.42.82-.68 1.38-.89.43-.17 1.07-.36 2.23-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.51 0-4.74.07-1.07.05-1.65.23-2.04.38-.51.2-.88.44-1.26.82-.38.38-.62.75-.82 1.26-.15.39-.33.97-.38 2.04C2.7 9.5 2.7 9.86 2.7 13s0 3.5.06 4.74c.05 1.07.23 1.65.38 2.04.2.51.44.88.82 1.26.38.38.75.62 1.26.82.39.15.97.33 2.04.38 1.23.07 1.6.07 4.74.07s3.5 0 4.74-.07c1.07-.05 1.65-.23 2.04-.38.51-.2.88-.44 1.26-.82.38-.38.62-.75.82-1.26.15-.39.33-.97.38-2.04.07-1.24.07-1.6.07-4.74s0-3.5-.07-4.74c-.05-1.07-.23-1.65-.38-2.04-.2-.51-.44-.88-.82-1.26-.38-.38-.75-.62-1.26-.82-.39-.15-.97-.33-2.04-.38C15.5 4 15.14 4 12 4zm0 3.3a4.7 4.7 0 110 9.4 4.7 4.7 0 010-9.4zm0 1.8a2.9 2.9 0 100 5.8 2.9 2.9 0 000-5.8zm5-2.05a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="Facebook" title="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.5-4h-3.5V6.5c0-1.16.32-1.95 1.99-1.95H17V1.14C16.66 1.1 15.5 1 14.16 1 11.34 1 9.5 2.72 9.5 5.88V9H6.5v4h3v9h4z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="TikTok" title="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 1.5a6 6 0 005.5 5.5v3.4a9.4 9.4 0 01-5.5-1.79V16.5a6.5 6.5 0 11-6.5-6.5c.34 0 .67.03 1 .08v3.5a3 3 0 102 2.83V1.5h3.5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="YouTube" title="YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2s-.22-1.55-.9-2.23c-.86-.9-1.83-.9-2.27-.96C16.6 3.75 12 3.75 12 3.75s-4.6 0-7.83.26c-.44.06-1.4.06-2.27.96C1.22 5.65 1 7.2 1 7.2S.75 9.03.75 10.86v1.78c0 1.83.25 3.66.25 3.66s.22 1.55.9 2.23c.86.9 2 .87 2.5.97 1.83.18 7.6.24 7.6.24s4.6-.01 7.83-.27c.44-.06 1.4-.07 2.27-.96.68-.68.9-2.23.9-2.23s.25-1.83.25-3.66v-1.78c0-1.83-.25-3.66-.25-3.66zM9.75 14.6V8.4l6 3.1-6 3.1z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Open Gym</a></li>
+            <li><a href="#classes">Group Classes</a></li>
+            <li><a href="#trainers">Personal Training</a></li>
+            <li><a href="#services">Nutrition Coaching</a></li>
+            <li><a href="#contact">Corporate Packages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>6214 Hollywood Blvd<br />Los Angeles, CA 90028</p>
+          <p><a href="tel:+13235550192">+1 (323) 555-0192</a></p>
+          <p><a href="mailto:info@abcgym.com">info@abcgym.com</a></p>
+          <p style="margin-top:10px;">Mon–Fri: 5 AM – 11 PM<br />Sat–Sun: 6 AM – 10 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin:0;">© 2025 ABC Gym LLC. All Rights Reserved.</p>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Sticky header shadow on scroll ---------- */
+      const header = document.getElementById('siteHeader');
+      const onScroll = () => {
+        if (window.scrollY > 12) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Mobile menu toggle ---------- */
+      const toggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      const closeMenu = () => {
+        navLinks.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+
+      toggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        toggle.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Close menu when a link is clicked
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', closeMenu);
+      });
+
+      // Close menu on resize past breakpoint
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) closeMenu();
+      });
+
+      /* ---------- Active nav link via IntersectionObserver ---------- */
+      const sectionIds = ['home', 'services', 'classes', 'membership', 'trainers', 'testimonials', 'contact'];
+      const sections = sectionIds
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      const linkMap = {};
+      navLinks.querySelectorAll('a[href^="#"]').forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        linkMap[id] = a;
+      });
+
+      const setActive = (id) => {
+        Object.values(linkMap).forEach(a => a.classList.remove('active'));
+        // Map sections that don't have their own nav link
+        const aliasMap = { services: 'home', testimonials: 'contact' };
+        const targetId = linkMap[id] ? id : aliasMap[id];
+        if (targetId && linkMap[targetId]) {
+          linkMap[targetId].classList.add('active');
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          // Find the most-visible section
+          let best = null;
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              if (!best || e.intersectionRatio > best.intersectionRatio) best = e;
+            }
+          });
+          if (best) setActive(best.target.id);
+        }, {
+          rootMargin: '-40% 0px -50% 0px',
+          threshold: [0, 0.25, 0.5, 0.75, 1]
+        });
+        sections.forEach(s => observer.observe(s));
+      }
+
+      /* ---------- Contact form validation ---------- */
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+
+      const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+      const validateField = (field) => {
+        const input = field.querySelector('input, select, textarea');
+        if (!input || !input.hasAttribute('required')) {
+          // Optional phone field — only validate when filled
+          if (input && input.type === 'tel' && input.value.trim()) {
+            const ok = /^[+\d][\d\s().-]{5,}$/.test(input.value.trim());
+            field.classList.toggle('error', !ok);
+            return ok;
+          }
+          field.classList.remove('error');
+          return true;
+        }
+        const val = input.value.trim();
+        let ok = !!val;
+        if (ok && input.type === 'email') ok = isEmail(val);
+        field.classList.toggle('error', !ok);
+        return ok;
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fields = form.querySelectorAll('.form-field');
+        let allValid = true;
+        fields.forEach(f => { if (!validateField(f)) allValid = false; });
+
+        if (!allValid) {
+          success.classList.remove('show');
+          const firstErr = form.querySelector('.form-field.error input, .form-field.error select, .form-field.error textarea');
+          if (firstErr) firstErr.focus();
+          return;
+        }
+
+        success.classList.add('show');
+        form.reset();
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => success.classList.remove('show'), 8000);
+      });
+
+      // Live-clear errors as the user fixes them
+      form.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('input', () => {
+          const f = el.closest('.form-field');
+          if (f && f.classList.contains('error')) validateField(f);
+        });
+        el.addEventListener('change', () => {
+          const f = el.closest('.form-field');
+          if (f) validateField(f);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
